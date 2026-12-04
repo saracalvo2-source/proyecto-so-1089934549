@@ -1,0 +1,1 @@
+curl -s -X POST http://10.180.23.147:8080/realms/realm-1089934549/protocol/openid-connect/token -d grant_type=password -d client_id=api-perfumes -d username=sara -d password=Sara1234 | python3 -c "import sys,json;print(json.load(sys.stdin)['access_token'])"

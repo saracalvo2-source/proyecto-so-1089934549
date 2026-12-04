@@ -1,0 +1,13 @@
+[Unit]
+Description=Keycloak
+After=network-online.target
+
+[Service]
+Environment=KC_BOOTSTRAP_ADMIN_USERNAME=admin
+Environment=KC_BOOTSTRAP_ADMIN_PASSWORD=admin
+Environment="JAVA_OPTS_KC_HEAP=-Xms256m -Xmx512m"
+ExecStart=/opt/keycloak-26.0.5/bin/kc.sh start-dev --http-port=8080
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
